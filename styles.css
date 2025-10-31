@@ -1,0 +1,526 @@
+/* =================================================== */
+/* 1. DESIGN SYSTEM: VARIÁVEIS, RESET E ESTILO GLOBAL */
+/* =================================================== */
+
+:root {
+    /* --- CORES (Design System Completo - Mínimo 8 cores) --- */
+    --cor-primaria-base: #004AAD;      /* Azul Profundo (Primária) */
+    --cor-primaria-clara: #0077B6;     /* Azul de Navegação/Suave */
+    --cor-primaria-escura: #003781;    /* Para hover/active */
+    
+    --cor-secundaria-base: #17A2B8;    /* Ciano Vibrante (Secundária) */
+    --cor-secundaria-escura: #006D77;  /* Tom mais escuro para hover */
+
+    --cor-acao-base: #FFC107;          /* Amarelo Quente (CTA) */
+    --cor-acao-hover: #E3B000;         /* Amarelo mais escuro */
+    --cor-erro: #DC3545;               /* Feedback (Alerts/Validação) */
+    --cor-sucesso: #28A745;            /* Feedback (Sucesso) */
+
+    /* Neutras / Fundo (Acessibilidade) */
+    --cor-fundo-claro: #F8F9FA;        /* Fundo Limpo */
+    --cor-fundo-card: #FFFFFF;         /* Branco para contraste */
+    --cor-texto-escuro: #212529;       /* Quase Preto (Melhor contraste) */
+    --cor-texto-claro: #FFFFFF;        /* Branco para fundos escuros */
+    --cor-borda-suave: #CED4DA;        /* Borda leve */
+    
+    /* --- TIPOGRAFIA (Mínimo 5 tamanhos) --- */
+    --fonte-tamanho-base: 1rem;        /* 16px */
+    --fonte-h1: 2.8rem;                /* Título Principal */
+    --fonte-h2: 2rem;                  /* Título de Seção */
+    --fonte-h3: 1.5rem;                /* Título de Card */
+    --fonte-label: 1.125rem;           /* Texto Grande (Botões, Labels) */
+    --fonte-small: 0.875rem;           /* Texto de Rodapé/Info */
+    --fonte-familia: 'Arial', sans-serif;
+
+    /* --- ESPAÇAMENTO MODULAR (Requisito de Design System) --- */
+    --espaco-base: 8px;                /* Módulo 1 */
+    --espaco-2x: 16px;                 /* Módulo 2 */
+    --espaco-3x: 24px;                 /* Módulo 3 */
+    --espaco-4x: 32px;                 /* Módulo 4 */
+    --espaco-6x: 48px;                 /* Módulo 6 */
+    --espaco-8x: 64px;                 /* Módulo 8 */
+    
+    /* --- Efeitos --- */
+    --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --sombra-banner: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Reset básico do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+/* 1.1. LAYOUT PRINCIPAL: BODY COM CSS GRID (Obrigatório) */
+body {
+    font-family: var(--fonte-familia); 
+    line-height: 1.6;
+    color: var(--cor-texto-escuro);
+    background-color: var(--cor-fundo-claro);
+    font-size: var(--fonte-tamanho-base);
+    
+    /* Estrutura Grid: Nav, Main (espaço flexível), Footer */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+main {
+    max-width: 1200px; 
+    width: 100%;
+    margin: 0 auto; 
+    padding: var(--espaco-4x) var(--espaco-2x); 
+}
+
+/* ================================= */
+/* 2. TIPOGRAFIA E ESTILOS DE BLOCO */
+/* ================================= */
+
+h1 {
+    color: var(--cor-primaria-base); 
+    font-size: var(--fonte-h1);
+    margin-bottom: var(--espaco-3x);
+    text-align: center;
+}
+
+h2 {
+    color: var(--cor-secundaria-base); 
+    font-size: var(--fonte-h2);
+    margin-top: var(--espaco-6x);
+    margin-bottom: var(--espaco-2x);
+    border-bottom: 2px solid var(--cor-borda-suave);
+    padding-bottom: var(--espaco-base);
+}
+
+h3 {
+    font-size: var(--fonte-h3);
+    color: var(--cor-primaria-clara);
+    margin-bottom: var(--espaco-2x);
+}
+
+p {
+    margin-bottom: var(--espaco-2x);
+    text-align: justify; 
+    font-size: var(--fonte-tamanho-base);
+}
+
+/* Links de texto em parágrafos */
+p a {
+    color: var(--cor-secundaria-base);
+    font-weight: bold;
+    text-decoration: none; 
+    transition: color 0.3s ease;
+}
+
+p a:hover {
+    color: var(--cor-acao-base); 
+}
+
+
+/* ================================= */
+/* 3. NAVEGAÇÃO E HEADER RESPONSIVOS */
+/* ================================= */
+
+/* 3.1. Navegação Principal (Desktop) */
+nav {
+    background-color: var(--cor-primaria-base); 
+    padding: var(--espaco-2x) 0;
+    width: 100%;
+}
+
+nav ul {
+    list-style: none; 
+    display: flex;
+    justify-content: center; 
+    gap: var(--espaco-4x); 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--espaco-2x);
+}
+
+nav a {
+    color: var(--cor-texto-claro); 
+    text-decoration: none; 
+    font-weight: bold;
+    font-size: var(--fonte-label);
+    padding: var(--espaco-base) var(--espaco-2x);
+    transition: background-color 0.3s ease;
+    border-radius: 4px;
+}
+
+nav a:hover, nav a:focus {
+    background-color: var(--cor-primaria-escura); 
+    color: var(--cor-acao-base);
+    outline: none;
+}
+
+/* 3.2. Estrutura para Menu Mobile (Menu Hambúrguer/Dropdown - Obrigatório) */
+/* Esconde o elemento de toggle em desktop */
+.menu-toggle {
+    display: none; 
+    cursor: pointer;
+    font-size: var(--fonte-h2);
+    color: var(--cor-texto-claro);
+    padding: 0 var(--espaco-2x);
+}
+
+
+/* ================================= */
+/* 4. RODAPÉ (FOOTER) */
+/* ================================= */
+
+footer {
+    background-color: var(--cor-primaria-base); 
+    color: var(--cor-texto-claro); 
+    padding: var(--espaco-3x) 0;
+    text-align: center;
+    width: 100%;
+    margin-top: var(--espaco-6x);
+}
+
+footer p {
+    font-size: var(--fonte-small);
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ================================= */
+/* 5. COMPONENTES: BOTÕES E CTA */
+/* ================================= */
+
+.btn, input[type="submit"] {
+    display: inline-block;
+    padding: var(--espaco-2x) var(--espaco-3x);
+    border-radius: 6px;
+    font-size: var(--fonte-label);
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+/* Botão de Ação Primária (Amarelo) */
+.btn-primary, input[type="submit"] {
+    background-color: var(--cor-acao-base);
+    color: var(--cor-texto-escuro);
+}
+
+.btn-primary:hover, input[type="submit"]:hover, .btn-primary:focus {
+    background-color: var(--cor-acao-hover);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ================================= */
+/* 6. LAYOUT E ESTILIZAÇÃO DE CARDS (HOME E PROJETOS) */
+/* ================================= */
+
+/* 6.1. Banners e Imagens */
+img {
+    max-width: 100%; 
+    height: auto; 
+    display: block; 
+}
+
+.banner-destaque {
+    width: 100%; 
+    margin-bottom: var(--espaco-4x);
+    border-radius: 8px; 
+    box-shadow: var(--sombra-banner); 
+}
+
+/* 6.2. Layout de Cards (Home Page: Quem Faz Parte / Recursos) */
+section ul { 
+    list-style: none; 
+    padding: 0;
+    /* Usamos o CSS Grid obrigatório para 3 colunas em telas maiores */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: var(--espaco-3x); 
+    margin: var(--espaco-4x) 0;
+}
+
+section ul article { /* Estilo do Card */
+    background-color: var(--cor-fundo-card); 
+    padding: var(--espaco-3x);
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda-suave);
+    height: 100%; 
+    box-shadow: var(--sombra-card);
+    transition: transform 0.3s ease;
+}
+
+section ul article:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 6.3. Layout de Projetos (Página Projetos: 2 colunas) */
+.container-projetos {
+    display: grid; 
+    grid-template-columns: 1fr 1fr; /* 2 colunas em desktop */
+    gap: var(--espaco-4x); 
+    margin-top: var(--espaco-4x);
+}
+
+.container-projetos article {
+    background-color: var(--cor-fundo-card);
+    padding: var(--espaco-3x);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: 8px;
+    box-shadow: var(--sombra-card);
+    transition: transform 0.3s ease;
+}
+
+.container-projetos article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.projeto-img { 
+    max-width: 100%; 
+    border-radius: 4px;
+    margin-bottom: var(--espaco-2x);
+}
+
+
+/* ================================= */
+/* 7. ESTILIZAÇÃO DO FORMULÁRIO (CADASTRO) */
+/* ================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2x);
+}
+
+fieldset {
+    border: 2px solid var(--cor-secundaria-base); 
+    padding: var(--espaco-3x);
+    border-radius: 6px;
+    margin-bottom: var(--espaco-4x);
+}
+
+legend {
+    font-size: var(--fonte-h3);
+    font-weight: bold;
+    color: var(--cor-primaria-base);
+    padding: 0 var(--espaco-base);
+}
+
+/* Estilo de Inputs e Selects */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: var(--espaco-2x);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: 4px;
+    box-sizing: border-box; 
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 7.1. Validação Visual (Obrigatório) */
+input:focus, select:focus {
+    border-color: var(--cor-secundaria-base);
+    box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.3);
+    outline: none;
+}
+
+/* Campo inválido após o usuário interagir */
+input:not(:focus):invalid, select:not(:focus):invalid {
+    border-color: var(--cor-erro);
+    background-color: #fcebeb;
+}
+
+
+/* 7.2. Fundo da Página de Cadastro */
+#pagina-cadastro { 
+    /* Assumindo que a imagem 'Cadastro.PNG' está na mesma pasta que o CSS */
+    background-image: url('Cadastro.PNG'); 
+    background-size: cover; 
+    background-position: center center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+#pagina-cadastro main {
+    background-color: transparent; 
+    padding-top: var(--espaco-8x); 
+    padding-bottom: var(--espaco-8x);
+}
+
+#pagina-cadastro form {
+    background-color: rgba(255, 255, 255, 0.95); 
+    padding: var(--espaco-4x);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================================= */
+/* 8. MEDIA QUERIES (Mínimo 5 Breakpoints - Obrigatório) */
+/* ================================= */
+
+/* 8.1. Tablet Médio / Desktop Pequeno (Largura < 992px) */
+@media (max-width: 992px) {
+    .container-projetos {
+        grid-template-columns: 1fr; /* Projetos passam para 1 coluna */
+    }
+}
+
+/* 8.2. Tablet Vertical (Largura < 768px) - Layout Mobile Ativado */
+@media (max-width: 768px) {
+    
+    /* Layout Mobile: Menu Hambúrguer (Esconde o menu horizontal) */
+    nav ul {
+        display: none; /* Esconde a lista padrão no mobile */
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+    
+    /* Regra para exibir menu quando ativado via JS */
+    nav.menu-open ul {
+        display: flex;
+    }
+
+    /* Redução de tamanho de fonte principal */
+    :root {
+        --fonte-h1: 2.2rem;
+        --fonte-h2: 1.6rem;
+    }
+    
+    /* Ajuste de espaçamento global */
+    main {
+        padding: var(--espaco-3x) var(--espaco-2x);
+    }
+}
+
+/* 8.3. Celular Grande (Largura < 576px) */
+@media (max-width: 576px) {
+    /* Redução de tamanho de fonte para celular */
+    :root {
+        --fonte-h1: 1.8rem;
+        --fonte-h2: 1.4rem;
+        --fonte-h3: 1.3rem;
+    }
+
+    /* Formulário - Redução de padding do Fieldset */
+    fieldset {
+        padding: var(--espaco-2x);
+    }
+}
+
+/* 8.4. Celular Pequeno (Largura < 420px) */
+@media (max-width: 420px) {
+    /* Botões se expandem para ocupar a largura total em telas muito pequenas */
+    .btn, input[type="submit"] {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+
+/* 8.5. Estilos de Impressão (Mídia obrigatória) */
+@media print {
+    nav, footer {
+        display: none; 
+    }
+    body {
+        background-color: white;
+    }
+    .banner-destaque {
+        box-shadow: none;
+    }
+}
+
+/* =================================================== */
+/* 9. ESTILOS DA ATIVIDADE 3 (JAVASCRIPT) */
+/* =================================================== */
+
+/* --- 9.1. ESTILOS DE VALIDAÇÃO DE FORMULÁRIO --- */
+
+/* Mensagem de erro que o JS vai criar */
+.error-message {
+    color: var(--cor-erro);
+    font-size: var(--fonte-small);
+    font-weight: bold;
+    display: block; /* Faz a mensagem pular para a linha de baixo */
+    margin-top: -12px; /* Puxa para perto do input */
+    margin-bottom: var(--espaco-2x);
+}
+
+/* Classe que o JS adiciona no Input inválido */
+input.invalido {
+    border-color: var(--cor-erro);
+    background-color: #fff8f8;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.3);
+}
+
+
+/* --- 9.2. ESTILOS DO MENU MOBILE (HAMBÚRGUER) --- */
+
+/* Esconde o botão hambúrguer no Desktop */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--fonte-h2);
+    color: var(--cor-texto-claro);
+    padding: 0 var(--espaco-2x);
+}
+
+/* Regra para Mobile (Baseada no seu breakpoint original de 768px) */
+@media (max-width: 768px) {
+    /* Mostra o botão hambúrguer */
+    .menu-toggle {
+        display: block;
+        position: absolute; /* Coloca o botão no canto */
+        right: var(--espaco-2x);
+        top: var(--espaco-2x);
+        z-index: 1001; /* Garante que fique acima */
+    }
+
+    /* Esconde o menu principal no mobile por padrão */
+    .menu-principal {
+        display: none; 
+        
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--cor-primaria-base);
+        
+        /* Posicionamento para cobrir a tela */
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding-top: var(--espaco-8x); /* Espaço para o botão fechar */
+        padding-bottom: var(--espaco-4x);
+        z-index: 1000;
+        height: 100vh; /* Ocupa a tela inteira */
+    }
+
+    /* Classe .menu-open que o JS adiciona */
+    .menu-principal.menu-open {
+        display: flex; /* REVELA O MENU */
+    }
+    
+    /* Ajusta os links dentro do menu mobile */
+    .menu-principal li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .menu-principal a {
+        display: block;
+        padding: var(--espaco-2x);
+        width: 100%;
+    }
+}

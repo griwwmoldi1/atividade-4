@@ -1,0 +1,114 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="description" content="Plataforma digital Conecta ONG para unir pessoas e causas sociais.">          
+        <meta name="keywords" content="ONG, voluntariado, doações, projetos sociais">
+        <meta name="author" content="Alex Alves">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cadastro - Conecta ONG</title>
+        <link rel="stylesheet" href="styles.css"> 
+        </head>
+    <body id="pagina-cadastro">
+
+        <nav aria-label="Navegação Principal">
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            &#9776; </button>
+            <ul>
+                <li><a href="index.html">Início (Home)</a></li>
+                <li><a href="projetos.html">Projetos em Rede</a></li>
+                <li><a href="cadastro.html">Cadastrar sua ONG</a></li>
+            </ul>
+        </nav>
+        
+        <main> 
+
+            <h1>Cadastro de Voluntários e Doadores</h1>
+
+            <form action="/action_page.php" method="POST">
+                
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    
+                    <label for="nomeCompleto">Nome Completo:</label>
+                    <input type="text" id="nomeCompleto" name="nomeCompleto" required><br><br>
+
+                    <label for="emailUsuario">E-mail:</label>
+                    <input type="email" id="emailUsuario" name="emailUsuario" required><br><br>
+
+                    <label for="cpf">CPF:</label>
+                    <input type="tel" id="cpf" name="cpf" required pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" title="Formato exigido: 000.000.000-00"><br><br>
+
+                    <label for="nascimento">Data de Nascimento:</label>
+                    <input type="date" id="nascimento" name="nascimento" required><br><br>
+                    
+                    <label for="telefone">Telefone:</label>
+                    <input type="tel" id="telefone" name="telefone" required pattern="\(\d{2}\)\s?\d{4,5}-?\d{4}" title="Formato exigido: (XX) XXXX-XXXX ou (XX) 9XXXX-XXXX"><br><br>
+
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Endereço</legend>
+                    
+                    <label for="cep">CEP:</label>
+                    <input type="tel" id="cep" name="cep" required pattern="\d{5}-\d{3}" title="Formato exigido: 00000-000"><br><br> 
+                    
+                    <label for="endereco">Logradouro (Rua, Av.):</label>
+                    <input type="text" id="endereco" name="endereco" required><br><br>
+
+                    <label for="cidade">Cidade:</label>
+                    <input type="text" id="cidade" name="cidade" required><br><br>
+                    
+                    <label for="estado">Estado:</label>
+                    <select id="estado" name="estado" required>
+                        <option value="">Selecione um Estado</option> 
+                        <option value="AC">Acre</option> 
+                        <option value="AL">Alagoas</option>
+                        <option value="AP">Amapá</option>       
+                        <option value="AM">Amazonas</option>
+                        <option value="BA">Bahia</option>
+                        <option value="CE">Ceará</option>
+                        <option value="DF">Distrito Federal</option>
+                        <option value="ES">Espirito Santo</option>             
+                        <option value="GO">Goiás</option>
+                        <option value="MA">Maranhão</option>
+                        <option value="MT">Mato Grosso</option>
+                        <option value="MS">Mato Grosso do Sul</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="PA">Pará</option>
+                        <option value="PB">Paraíba</option>
+                        <option value="PE">Pernambuco</option>
+                        <option value="PI">Piauí</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="RN">Rio Grande do Norte</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                        <option value="RO">Rondônia</option>
+                        <option value="RR">Roraima</option>
+                        <option value="SC">Santa Catarina</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="SE">Sergipe</option>
+                        <option value="TO">Tocantins</option>
+                    </select><br><br>
+                </fieldset>
+                <input type="submit" value="Finalizar Cadastro">
+            </form>
+
+        </main> 
+
+        <footer>
+            <nav aria-label="Navegação Rodapé">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="projetos.html">Projetos em Rede</a></li>
+                    <li><a href="cadastro.html">Cadastrar sua ONG</a></li>
+                </ul>
+            </nav>
+            <p>
+                &copy; 2025 Conecta ONG. Todos os direitos reservados.
+                <br>
+                Desenvolvido por Alex Alves.
+            </p>
+        </footer>
+        
+    </body>
+</html>
